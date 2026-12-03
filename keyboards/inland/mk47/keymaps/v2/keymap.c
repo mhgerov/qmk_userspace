@@ -25,7 +25,7 @@
 #define HM_F    LSFT_T(KC_F)
 #define HM_J    RSFT_T(KC_J)
 #define HM_K    RALT_T(KC_K)
-#define HM_L    LGUI_T(KC_L)
+#define HM_L    RGUI_T(KC_L)
 #define HM_SCLN RCTL_T(KC_SCLN)
 
 // Layer 1 home row — same mod order, number tap values
