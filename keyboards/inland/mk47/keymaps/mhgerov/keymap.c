@@ -16,43 +16,83 @@
 
 #include QMK_KEYBOARD_H
 
+// Layer Names
+#define PROSE 3
+
+// Home row mods — GACS on left, SCAG on right
+// Left:  A=GUI  S=ALT  D=SFT  F=CTL
+// Right: J=CTL  K=SFT  L=ALT  ;=GUI
+#define HM_A    LCTL_T(KC_A)
+#define HM_S    LGUI_T(KC_S)
+#define HM_D    LALT_T(KC_D)
+#define HM_F    LSFT_T(KC_F)
+#define HM_J    RSFT_T(KC_J)
+#define HM_K    RALT_T(KC_K)
+#define HM_L    RGUI_T(KC_L)
+#define HM_SCLN RCTL_T(KC_SCLN)
+
+// Layer 1 home row — same mod order, number tap values
+#define HM_1 LCTL_T(KC_1)
+#define HM_2 LGUI_T(KC_2)
+#define HM_3 LALT_T(KC_3)
+#define HM_4 LSFT_T(KC_4)
+#define HM_7 RSFT_T(KC_7)
+#define HM_8 RALT_T(KC_8)
+#define HM_9 RGUI_T(KC_9)
+#define HM_0 RCTL_T(KC_0)
+
+// Layer upper home row
+#define HM_UJ RSFT_T(KC_MPLY)
+#define HM_UK RALT_T(KC_MUTE)
+#define HM_UL RGUI_T(KC_MNXT)
+#define HM_USCL RCTL_T(KC_8)
+
+// Prose Layer
+#define PROSE_SPC LSFT_T(KC_SPC)
+#define PROSE_OSM OSM(MOD_LSFT)
+
 // clang-format off
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
     [0] = LAYOUT_planck_mit(
-        KC_TAB,  KC_Q,    KC_W,    KC_E,    KC_R,    KC_T,    KC_Y,    KC_U,    KC_I,            KC_O,            KC_P,            KC_BSPC,
-        KC_ESC,  KC_A,    KC_S,    KC_D,    KC_F,    KC_G,    KC_H,    KC_J,    KC_K,            KC_L,            KC_SCLN,         KC_ENT,
-        KC_LSFT, KC_Z,    KC_X,    KC_C,    KC_V,    KC_B,    KC_N,    KC_M,    KC_COMM,         KC_DOT,          KC_SLSH,         RSFT_T(KC_QUOT),
-        MO(4),   KC_LCTL, KC_LALT, KC_LGUI, TL_LOWR,     KC_SPC,       TL_UPPR, RGUI_T(KC_LEFT), RALT_T(KC_DOWN), RCTL_T(KC_UP),   KC_RGHT
+        KC_TAB,    KC_Q,    KC_W,    KC_E,    KC_R,    KC_T,     KC_Y,    KC_U,    KC_I,    KC_O,    KC_P,    KC_BSPC,
+        KC_ESC,    HM_A,    HM_S,    HM_D,    HM_F,    KC_G,     KC_H,    HM_J,    HM_K,    HM_L,    HM_SCLN, KC_ENT,
+        KC_MINS,   KC_Z,    KC_X,    KC_C,    KC_V,    KC_B,     KC_N,    KC_M,    KC_COMM, KC_DOT,  KC_SLSH, KC_QUOT,
+        TG(PROSE), KC_DEL,  XXXXXXX, XXXXXXX, TL_LOWR,     KC_SPC,        TL_UPPR, KC_LEFT, KC_DOWN, KC_UP,   KC_RGHT
     ),
 
     [1] = LAYOUT_planck_mit(
-        KC_GRV,  KC_F1,   KC_F2,   KC_F3,   KC_F4,   KC_F5,   KC_F6,   KC_F7,   KC_F8,           KC_F9,           KC_F10,          KC_TRNS,
-        KC_DEL,  KC_1,    KC_2,    KC_3,    KC_4,    KC_5,    KC_6,    KC_7,    KC_8,            KC_9,            KC_0,            KC_DOT,
-        KC_TRNS, KC_EXLM, KC_AT,   KC_HASH, KC_DLR,  KC_PERC, KC_CIRC, KC_AMPR, KC_ASTR,         KC_F11,          KC_F12,          RSFT_T(KC_VOLU),
-        KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,       KC_TRNS,    KC_TRNS, RGUI_T(KC_MPRV), RALT_T(KC_MPLY), RCTL_T(KC_MFFD), KC_VOLD
+        KC_GRV ,  CW_TOGG, KC_CAPS, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, KC_MINS, KC_EQL , KC_BSLS, _______,
+        _______,  HM_1,    HM_2,    HM_3,    HM_4,    KC_5,    KC_6,    HM_7,    HM_8,    HM_9,    HM_0,    _______,
+        _______,  XXXXXXX, XXXXXXX, XXXXXXX, KC_LBRC, XXXXXXX, XXXXXXX, KC_RBRC, _______, _______, _______, _______,
+        _______,  _______, _______, _______, _______,      _______,     _______, KC_HOME, KC_PGDN, KC_PGUP, KC_END
     ),
 
     [2] = LAYOUT_planck_mit(
-        KC_TILD,         KC_NO,   KC_LBRC, KC_RBRC, KC_DQUO, KC_NO,   KC_NO,  KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_TRNS,
-        CW_TOGG,         KC_NO,   KC_LCBR, KC_RCBR, KC_PLUS, KC_PMNS, KC_NO,  KC_NO,   KC_NO,   KC_NO,   KC_BSLS, KC_PIPE,
-        LSFT_T(KC_CAPS), KC_NO,   KC_LPRN, KC_RPRN, KC_EQL,  KC_UNDS, KC_NO,  KC_NO,   KC_LABK, KC_RABK, KC_NO,   KC_RSFT,
-        KC_NO,           KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,      KC_SPC,     KC_TRNS, KC_RGUI, KC_RALT, KC_RCTL, KC_NO
+        _______, _______, KC_F1  , KC_F2  , KC_F3  , _______, _______, KC_BRIU, KC_VOLU, _______, _______, _______,
+        _______, _______, KC_F4  , KC_F5  , KC_F6  , _______, KC_MPRV, HM_UJ  , HM_UK  , HM_UL  , KC_RCTL, _______,
+        _______, _______, KC_F7  , KC_F8  , KC_F9  , _______, _______, KC_BRID, KC_VOLD, _______, _______, _______,
+        _______, _______, KC_F10 , KC_F11 , KC_F12 ,      _______,     _______, _______, _______, _______, _______
     ),
-
     [3] = LAYOUT_planck_mit(
-        KC_NO, KC_PGUP, KC_HOME, KC_UP,   KC_END,   KC_NO, KC_NO, KC_NO, KC_NO, KC_NO, KC_NO, KC_NO,
-        KC_NO, KC_PGDN, KC_LEFT, KC_DOWN, KC_RIGHT, KC_NO, KC_NO, KC_NO, KC_NO, KC_NO, KC_NO, KC_NO,
-        KC_NO, KC_NO,   KC_NO,   KC_NO,   KC_NO,    KC_NO, KC_NO, KC_NO, KC_NO, KC_NO, KC_NO, KC_NO,
-        KC_NO, KC_NO,   KC_NO,   KC_NO,   KC_NO,       KC_NO,     KC_NO, KC_NO, KC_NO, KC_NO, KC_NO
+        _______,   _______, _______, _______, _______, _______, _______, _______,   _______, _______, _______, _______,
+        _______,   KC_A,    KC_S,    KC_D,    KC_F,    KC_G,    KC_H,    KC_J,      KC_K,    KC_L,    KC_SCLN, _______,
+        _______,   _______, _______, _______, _______, _______, _______, _______,   _______, _______, _______, _______,
+        TG(PROSE), _______, _______, _______, _______,     PROSE_SPC,    PROSE_OSM, _______, _______, _______, _______
     ),
-
-    [4] = LAYOUT_planck_mit(
-        KC_NUM, KC_NO,   KC_NO,   KC_NO,   KC_NO, KC_NO, KC_NO, KC_P7, KC_P8, KC_P9,   KC_PMNS, KC_BSPC,
-        KC_NO,  KC_NO,   KC_NO,   KC_NO,   KC_NO, KC_NO, KC_NO, KC_P4, KC_P5, KC_P6,   KC_PPLS, KC_ENT,
-        KC_NO,  KC_NO,   KC_NO,   KC_NO,   KC_NO, KC_NO, KC_NO, KC_P1, KC_P2, KC_P3,   KC_PAST, KC_NO,
-        KC_NO,  KC_TRNS, KC_TRNS, KC_TRNS, KC_NO,     KC_NO,    KC_P0, KC_NO, KC_PDOT, KC_PSLS, KC_NO
-    )
 };
-// clang-format on
 
+#ifdef RGB_MATRIX_ENABLE
+
+bool rgb_matrix_indicators_user(void) {
+    if (layer_state_is(PROSE)) {
+        // Amber/orange prose indicator
+        rgb_matrix_set_color_all(255, 100, 0);
+        return true;
+    }
+
+    return false;
+}
+
+#endif
+// clang-format on
