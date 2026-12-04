@@ -16,6 +16,9 @@
 
 #include QMK_KEYBOARD_H
 
+// Layer Names
+#define PROSE 3
+
 // Home row mods — GACS on left, SCAG on right
 // Left:  A=GUI  S=ALT  D=SFT  F=CTL
 // Right: J=CTL  K=SFT  L=ALT  ;=GUI
@@ -44,14 +47,18 @@
 #define HM_UL RGUI_T(KC_MNXT)
 #define HM_USCL RCTL_T(KC_8)
 
+// Prose Layer
+#define PROSE_SPC LSFT_T(KC_SPC)
+#define PROSE_OSM OSM(MOD_LSFT)
+
 // clang-format off
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
     [0] = LAYOUT_planck_mit(
-        KC_TAB,  KC_Q,    KC_W,    KC_E,    KC_R,    KC_T,     KC_Y,    KC_U,    KC_I,    KC_O,    KC_P,    KC_BSPC,
-        KC_ESC,  HM_A,    HM_S,    HM_D,    HM_F,    KC_G,     KC_H,    HM_J,    HM_K,    HM_L,    HM_SCLN, KC_ENT,
-        KC_MINS, KC_Z,    KC_X,    KC_C,    KC_V,    KC_B,     KC_N,    KC_M,    KC_COMM, KC_DOT,  KC_SLSH, KC_QUOT,
-        KC_DEL,  XXXXXXX, XXXXXXX, XXXXXXX, TL_LOWR,     KC_SPC,        TL_UPPR, KC_LEFT, KC_DOWN, KC_UP,   KC_RGHT
+        KC_TAB,    KC_Q,    KC_W,    KC_E,    KC_R,    KC_T,     KC_Y,    KC_U,    KC_I,    KC_O,    KC_P,    KC_BSPC,
+        KC_ESC,    HM_A,    HM_S,    HM_D,    HM_F,    KC_G,     KC_H,    HM_J,    HM_K,    HM_L,    HM_SCLN, KC_ENT,
+        KC_MINS,   KC_Z,    KC_X,    KC_C,    KC_V,    KC_B,     KC_N,    KC_M,    KC_COMM, KC_DOT,  KC_SLSH, KC_QUOT,
+        TG(PROSE), KC_DEL,  XXXXXXX, XXXXXXX, TL_LOWR,     KC_SPC,        TL_UPPR, KC_LEFT, KC_DOWN, KC_UP,   KC_RGHT
     ),
 
     [1] = LAYOUT_planck_mit(
@@ -67,5 +74,25 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         _______, _______, KC_F7  , KC_F8  , KC_F9  , _______, _______, KC_BRID, KC_VOLD, _______, _______, _______,
         _______, _______, KC_F10 , KC_F11 , KC_F12 ,      _______,     _______, _______, _______, _______, _______
     ),
+    [3] = LAYOUT_planck_mit(
+        _______,   _______, _______, _______, _______, _______, _______, _______,   _______, _______, _______, _______,
+        _______,   KC_A,    KC_S,    KC_D,    KC_F,    KC_G,    KC_H,    KC_J,      KC_K,    KC_L,    KC_SCLN, _______,
+        _______,   _______, _______, _______, _______, _______, _______, _______,   _______, _______, _______, _______,
+        TG(PROSE), _______, _______, _______, _______,     PROSE_SPC,    PROSE_OSM, _______, _______, _______, _______
+    ),
 };
+
+#ifdef RGB_MATRIX_ENABLE
+
+bool rgb_matrix_indicators_user(void) {
+    if (layer_state_is(PROSE)) {
+        // Amber/orange prose indicator
+        rgb_matrix_set_color_all(255, 100, 0);
+        return true;
+    }
+
+    return false;
+}
+
+#endif
 // clang-format on
